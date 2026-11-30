@@ -64,6 +64,7 @@ Diese Datei zuerst lesen (bzw. an den Anfang eines Chats kopieren), bevor an der
   (`grep -n 'class="ph\|ph"' *.html`).
 
 ## Häufige Aufgaben
+- **CSS/JS geändert:** Versionsnummer `?v=JJJJMMTT` an `style.css` und `main.js` in ALLEN Seiten erhöhen (Browser-Cache).
 - **Änderungswünsche von Swantje umsetzen:** Sie schickt eine Liste aus dem Bearbeitungsmodus
   (`https://www.yomana.de/?bearbeiten`, Code: `assets/js/bearbeiten.js` + `assets/css/bearbeiten.css`, Anleitung:
   `kunde/anleitung-aenderungen-swantje.md`). Format je Eintrag: `Seite`, `VORHER`, `NACHHER`, `STELLE` (DOM-Pfad) bzw. `NOTIZ`/`BEZUG`.
