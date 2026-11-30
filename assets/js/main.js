@@ -62,6 +62,22 @@
     if (el.textContent.indexOf('[at]') !== -1) el.textContent = addr;
   });
 
+  /* --- Bearbeitungsmodus für Swantje: nur mit ?bearbeiten in der Adresse.
+         Lädt bearbeiten.css + bearbeiten.js nach; normale Besucher laden davon nichts. --- */
+  if (/[?&]bearbeiten(=|&|$)/.test(location.search)) {
+    var me = document.currentScript || document.querySelector('script[src*="main.js"]');
+    var base = me ? me.src.replace(/js\/main\.js.*$/, '') : 'assets/';
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = base + 'css/bearbeiten.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = base + 'js/bearbeiten.js';
+    document.body.appendChild(js);
+    var robots = document.createElement('meta');
+    robots.name = 'robots'; robots.content = 'noindex';
+    document.head.appendChild(robots);
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

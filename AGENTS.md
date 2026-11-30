@@ -64,6 +64,13 @@ Diese Datei zuerst lesen (bzw. an den Anfang eines Chats kopieren), bevor an der
   (`grep -n 'class="ph\|ph"' *.html`).
 
 ## Häufige Aufgaben
+- **Änderungswünsche von Swantje umsetzen:** Sie schickt eine Liste aus dem Bearbeitungsmodus
+  (`https://www.yomana.de/?bearbeiten`, Code: `assets/js/bearbeiten.js` + `assets/css/bearbeiten.css`, Anleitung:
+  `kunde/anleitung-aenderungen-swantje.md`). Format je Eintrag: `Seite`, `VORHER`, `NACHHER`, `STELLE` (DOM-Pfad) bzw. `NOTIZ`/`BEZUG`.
+  Vorgehen: VORHER-Text in der genannten Seite suchen (STELLE hilft bei doppelten Texten), NACHHER einsetzen,
+  bestehende `<em>`-Hervorhebungen und Links erhalten, `¶` = neuer Absatz (neues `<p>`). Notizen umsetzen oder nachfragen.
+  Gilt ein Text auf mehreren Seiten (Navigation, Footer, Abschluss-Band), in allen Seiten ändern.
+  Danach: Mobil prüfen, `python3 scripts/deploy_ftp.py`, committen. Keine Fakten über die Liste hinaus erfinden.
 - **Fotos aufbereiten:** Original in `images/` ablegen, mit PIL je 600 px und 1200 px breit als JPEG nach
   `assets/img/fotos/NAME-600.jpg` / `NAME-1200.jpg` speichern (ohne EXIF), im HTML per `srcset` einbinden.
 - **Galerie „Einblicke“:** `<ul class="gallery">` in index.html; `g-tall` = 2 Zeilen hoch, `g-wide` = 2 Spalten breit (Desktop-Mosaik).

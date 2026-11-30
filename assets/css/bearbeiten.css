@@ -1,0 +1,37 @@
+/* YoMaNa – Bearbeitungsmodus (nur mit ?bearbeiten, wird von main.js nachgeladen) */
+.edit-mode body{padding-bottom:7.5rem}
+.edit-mode [data-edit]{outline:1px dashed color-mix(in srgb,currentColor 40%,transparent);outline-offset:3px;border-radius:4px;cursor:text;transition:background .2s,outline-color .2s}
+.edit-mode [data-edit]:hover,.edit-mode [data-edit]:focus{outline:2px solid var(--accent);outline-offset:3px;background:color-mix(in srgb,var(--accent-lt) 22%,transparent)}
+.edit-mode .on-dark [data-edit]:hover,.edit-mode .on-dark [data-edit]:focus,.edit-mode .featured [data-edit]:focus{outline-color:var(--clay-lt)}
+.edit-mode [data-edit].edit-changed{background:color-mix(in srgb,var(--clay-lt) 45%,transparent);outline:2px solid var(--clay)}
+.edit-mode .on-dark [data-edit].edit-changed,.edit-mode .featured [data-edit].edit-changed{background:color-mix(in srgb,var(--clay-lt) 22%,transparent)}
+.edit-mode main img{cursor:pointer}
+.edit-mode main img:hover{outline:3px solid var(--clay);outline-offset:-3px}
+
+.edit-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;
+  padding:.8rem max(1rem,env(safe-area-inset-left)) calc(.8rem + env(safe-area-inset-bottom));background:var(--ink);color:#fff;font:400 .9rem/1.35 var(--f-text);box-shadow:0 -10px 30px -12px rgba(0,0,0,.4)}
+.edit-bar-info{display:grid;gap:.1rem;min-width:0}
+.edit-bar-info b{color:var(--clay-lt);font-weight:600}
+.edit-bar-info span{color:rgba(255,255,255,.75);font-size:.84rem}
+.edit-bar-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.edit-bar button,.edit-dialog button{min-height:44px;padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:500 .9rem/1 var(--f-text);cursor:pointer}
+.edit-bar .edit-primary{background:var(--clay-lt);border-color:var(--clay-lt);color:var(--ink)}
+
+.edit-dialog{width:min(680px,calc(100vw - 1.5rem));max-height:calc(100vh - 2rem);padding:1.4rem;border:0;border-radius:var(--radius);background:var(--card);color:var(--text);font-family:var(--f-text)}
+.edit-dialog::backdrop{background:rgba(42,28,43,.55)}
+.edit-dialog h2{font-size:1.8rem;margin-bottom:.4rem}
+.edit-hint{color:var(--muted);font-size:.95rem}
+.edit-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem}
+.edit-list li{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;background:var(--paper)}
+.edit-item-head{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.edit-list p{margin:.2rem 0;font-size:.95rem}
+.edit-list .edit-old{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.edit-list .edit-new{color:var(--ink)}
+.edit-empty{color:var(--muted);text-align:center}
+.edit-dialog button{border-color:var(--line);color:var(--ink);background:var(--paper)}
+.edit-dialog .edit-primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.edit-dialog .edit-danger{color:#9b2c2c;border-color:rgba(155,44,44,.35)}
+.edit-dialog .edit-remove{min-height:36px;padding:.35rem .8rem;margin-top:.4rem;font-size:.82rem}
+.edit-dialog-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.edit-toast{position:fixed;left:50%;bottom:6.5rem;transform:translateX(-50%);z-index:210;padding:.7rem 1.1rem;border-radius:999px;background:var(--clay-lt);color:var(--ink);font:500 .9rem var(--f-text);box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+@media (max-width:600px){.edit-bar-info span{display:none}.edit-bar button{flex:1 1 auto}}
